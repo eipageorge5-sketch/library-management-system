@@ -5,7 +5,31 @@ const prisma = new PrismaClient();
 async function main() {
   console.log('🌱 Starting seed...');
 
-  // 1. Create 4 Genres
+  // 1. Create Users (Librarian & Patron)
+  const librarian = await prisma.user.upsert({
+    where: { email: 'librarian@library.com' },
+    update: {},
+    create: {
+      email: 'librarian@library.com',
+      name: 'Admin Librarian',
+      password: 'password123',
+      role: 'LIBRARIAN',
+    },
+  });
+
+  const patron = await prisma.user.upsert({
+    where: { email: 'patron@library.com' },
+    update: {},
+    create: {
+      email: 'patron@library.com',
+      name: 'Regular Patron',
+      password: 'password123',
+      role: 'PATRON',
+    },
+  });
+  console.log('✅ Users created (Librarian & Patron)');
+
+  // 2. Create 4 Genres
   const fiction = await prisma.genre.upsert({
     where: { name: 'Fiction' },
     update: {},
@@ -32,7 +56,7 @@ async function main() {
 
   console.log('✅ Genres created');
 
-  // 2. Create 15+ Books distributed across the genres
+  // 3. Create 16 Books distributed across the genres
   const books = [
     // Fiction (4 books)
     { title: 'The Great Gatsby', author: 'F. Scott Fitzgerald', isbn: '978-0743273565', genreId: fiction.id },
