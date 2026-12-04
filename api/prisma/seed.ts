@@ -100,7 +100,23 @@ async function main() {
 
   console.log('✅ Books created');
   console.log('🎉 Seed finished successfully!');
+
+  // 4. Create Study Spaces for Bookings
+  await prisma.space.createMany({
+    data: [
+      { name: 'Room A - Quiet Study', capacity: 4 },
+      { name: 'Room B - Group Study', capacity: 6 },
+      { name: 'Room C - Conference Room', capacity: 10 },
+      { name: 'Room D - Computer Lab', capacity: 8 },
+    ],
+    skipDuplicates: true, // Prevents errors if you run the seed script multiple times
+  });
+
+  console.log('✅ Study Spaces created');
+
 }
+
+
 
 main()
   .catch((e) => {
