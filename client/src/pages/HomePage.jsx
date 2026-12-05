@@ -16,16 +16,22 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
-      <h1 className="text-3xl font-bold text-gray-900 mb-6">Library Catalog</h1>
-      
-      <div className="flex flex-col md:flex-row gap-4 mb-8">
+    <div>
+      <section className="border-b border-slate-200 bg-white">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <h1 className="text-3xl md:text-4xl">Library Catalog</h1>
+          <p className="mt-2 max-w-2xl text-slate-600">
+            Search the collection, check availability and save books to your reading list.
+          </p>
+
+          <div className="mt-6 flex flex-col gap-3 md:flex-row md:items-center">
         <SearchBar onSearch={setSearchQuery} />
         
         <select 
           value={genreId} 
           onChange={(e) => setGenreId(e.target.value)}
-          className="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 md:w-48"
+          aria-label="Filter by genre"
+          className="field md:w-48"
         >
           <option value="">All Genres</option>
           {genres.map((g) => (
@@ -36,15 +42,20 @@ export default function HomePage() {
         <select 
           value={sortBy} 
           onChange={(e) => setSortBy(e.target.value)}
-          className="p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 md:w-48"
+          aria-label="Sort books"
+          className="field md:w-48"
         >
           <option value="">Sort By...</option>
           <option value="title">Title (A-Z)</option>
           <option value="author">Author (A-Z)</option>
         </select>
-      </div>
+          </div>
+        </div>
+      </section>
 
-      <BookGrid searchQuery={searchQuery} genreId={genreId} sortBy={sortBy} />
+      <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
+        <BookGrid searchQuery={searchQuery} genreId={genreId} sortBy={sortBy} />
+      </div>
     </div>
   );
 }
