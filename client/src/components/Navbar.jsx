@@ -1,5 +1,12 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import { useReadingList } from '../context/ReadingListContext';
+
+const navLinkClass = ({ isActive }) =>
+  `border-b-2 py-1 text-sm font-medium transition-colors ${
+    isActive
+      ? 'border-brass-400 text-white'
+      : 'border-transparent text-brand-100 hover:text-white'
+  }`;
 
 export default function Navbar() {
   const { readingList } = useReadingList();
@@ -14,50 +21,54 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="bg-white shadow-md border-b border-gray-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex justify-between h-16">
-          <div className="flex items-center">
-            <Link to="/" className="text-xl font-bold text-gray-900">
+    <nav className="bg-brand-900 shadow-md">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex min-h-16 flex-wrap items-center justify-between gap-x-6 gap-y-2 py-3">
+          <Link to="/" className="flex items-center gap-2.5 text-white">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              className="h-6 w-6 text-brass-400"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+            </svg>
+            <span className="font-serif text-xl font-semibold tracking-tight">
               Library Catalog
-            </Link>
-          </div>
+            </span>
+          </Link>
 
-          <div className="flex items-center space-x-6">
-            <Link
-              to="/"
-              className="text-gray-700 hover:text-blue-600 font-medium"
-            >
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
+            <NavLink to="/" end className={navLinkClass}>
               Home
-            </Link>
+            </NavLink>
 
-            <Link
-              to="/reading-list"
-              className="relative text-gray-700 hover:text-blue-600 font-medium"
-            >
+            <NavLink to="/reading-list" className={navLinkClass}>
               Reading List
               {readingList.length > 0 && (
-                <span className="absolute -top-2 -right-4 bg-red-500 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">
+                <span className="ml-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-brass-400 px-1.5 text-xs font-semibold text-brand-900">
                   {readingList.length}
                 </span>
               )}
-            </Link>
+            </NavLink>
 
-            <Link
-              to="/space-booking"
-              className="text-gray-700 hover:text-blue-600 font-medium"
-            >
+            <NavLink to="/space-booking" className={navLinkClass}>
               Book Space
-            </Link>
+            </NavLink>
 
             {token ? (
-              <div className="flex items-center space-x-4">
-                <span className="text-gray-600 text-sm">
+              <div className="flex items-center gap-4 sm:border-l sm:border-brand-700 sm:pl-6">
+                <span className="text-sm text-brand-200">
                   {user?.name || user?.email}
                 </span>
                 <button
                   onClick={handleLogout}
-                  className="text-red-600 hover:text-red-700 font-medium"
+                  className="text-sm font-medium text-brand-100 transition-colors hover:text-white"
                 >
                   Logout
                 </button>
@@ -65,7 +76,7 @@ export default function Navbar() {
             ) : (
               <Link
                 to="/login"
-                className="bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 font-medium"
+                className="rounded-md bg-white px-4 py-2 text-sm font-semibold text-brand-900 transition-colors hover:bg-brand-50"
               >
                 Login
               </Link>
