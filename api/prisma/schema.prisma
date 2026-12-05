@@ -50,17 +50,17 @@ model Book {
   reviews         Review[] // Relation to Review (Stretch Goal)
 }
 
-// 5. Review Model (Stretch Goal)
+// 5. Review Model
 model Review {
   id        Int      @id @default(autoincrement())
-  rating    Int      // e.g., 1 to 5 stars
+  userId    Int      // Links to the user who wrote the review
+  bookId    Int      // Links to the book being reviewed
+  rating    Int      // 1 to 5 stars
   comment   String?  // Optional comment
+  createdAt DateTime @default(now()) // When the review was created
   
   // Relations
-  bookId    Int
   book      Book     @relation(fields: [bookId], references: [id])
-  
-  userId    Int
   user      User     @relation(fields: [userId], references: [id])
 }
 
@@ -107,3 +107,4 @@ model Booking {
   endTime   DateTime
   status    BookingStatus @default(PENDING)
 }
+
