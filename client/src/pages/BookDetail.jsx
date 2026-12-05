@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import axios from 'axios';
 import { useReadingList } from '../context/ReadingListContext';
+import BookReviews from '../components/BookReviews';
 
 export default function BookDetail() {
   const { id } = useParams();
