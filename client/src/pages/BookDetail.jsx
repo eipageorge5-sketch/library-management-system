@@ -13,9 +13,7 @@ export default function BookDetail() {
 
   // Note: If you have an AuthContext, import it here and use it to get the current user!
   // For now, we pass null, which will safely show the "Please log in" message in the reviews component.
-    // Get the logged-in user from localStorage (saved during login)
-  const storedUser = localStorage.getItem('user');
-  const currentUser = storedUser ? JSON.parse(storedUser) : null;
+  const currentUser = null; 
 
   useEffect(() => {
     const fetchBook = async () => {
