@@ -42,24 +42,32 @@ export default function BookGrid({ searchQuery, genreId, sortBy }) {
 
   if (loading) {
     return (
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
         {[1, 2, 3].map((i) => (
-          <div key={i} className="bg-gray-200 h-48 rounded-lg animate-pulse"></div>
+          <div key={i} className="h-44 animate-pulse rounded-xl bg-slate-200/70"></div>
         ))}
       </div>
     );
   }
 
   if (error) {
-    return <p className="text-center text-red-500 text-lg mt-8">{error}</p>;
+    return (
+      <div role="alert" className="alert alert-error mx-auto mt-4 max-w-xl text-center">
+        {error}
+      </div>
+    );
   }
 
   if (books.length === 0) {
-    return <p className="text-center text-gray-500 text-lg mt-8">No books found matching your criteria.</p>;
+    return (
+      <div className="mx-auto mt-4 max-w-xl rounded-xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center">
+        <p className="text-slate-600">No books found matching your criteria.</p>
+      </div>
+    );
   }
 
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
       {books.map((book) => (
         <BookCard key={book.id} book={book} />
       ))}

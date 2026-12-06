@@ -26,22 +26,22 @@ export default function SpaceBookingPage() {
   };
 
   return (
-    <div className="p-6 max-w-2xl mx-auto">
-      <Link to="/" className="text-blue-600 hover:underline mb-4 inline-block">
+    <div className="mx-auto max-w-2xl px-4 py-8 sm:px-6">
+      <Link to="/" className="link mb-6 inline-block text-sm">
         &larr; Back to Catalog
       </Link>
       
-      <h1 className="text-3xl font-bold text-gray-900 mb-6">Book a Study Space</h1>
+      <h1 className="mb-6 text-3xl">Book a Study Space</h1>
       
       {submitted && (
-        <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded relative mb-6">
+        <div role="status" className="alert alert-success mb-6">
           Booking request submitted successfully! (Backend integration coming next week)
         </div>
       )}
       
-      <form onSubmit={handleSubmit} className="bg-white p-6 rounded-lg shadow-md space-y-6">
+      <form onSubmit={handleSubmit} className="card space-y-6 p-6 sm:p-8">
         <div>
-          <label htmlFor="spaceId" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="spaceId" className="label">
             Select Study Space
           </label>
           <select
@@ -50,7 +50,7 @@ export default function SpaceBookingPage() {
             value={form.spaceId}
             onChange={handleChange}
             required
-            className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="field"
           >
             <option value="">Choose a space...</option>
             <option value="1">Room A - 4 seats available</option>
@@ -61,7 +61,7 @@ export default function SpaceBookingPage() {
         </div>
 
         <div>
-          <label htmlFor="date" className="block text-sm font-medium text-gray-700 mb-2">
+          <label htmlFor="date" className="label">
             Date
           </label>
           <input
@@ -71,13 +71,13 @@ export default function SpaceBookingPage() {
             value={form.date}
             onChange={handleChange}
             required
-            className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+            className="field"
           />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label htmlFor="startTime" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="startTime" className="label">
               Start Time
             </label>
             <input
@@ -87,12 +87,12 @@ export default function SpaceBookingPage() {
               value={form.startTime}
               onChange={handleChange}
               required
-              className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="field"
             />
           </div>
 
           <div>
-            <label htmlFor="endTime" className="block text-sm font-medium text-gray-700 mb-2">
+            <label htmlFor="endTime" className="label">
               End Time
             </label>
             <input
@@ -102,14 +102,14 @@ export default function SpaceBookingPage() {
               value={form.endTime}
               onChange={handleChange}
               required
-              className="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:outline-none"
+              className="field"
             />
           </div>
         </div>
 
         <button
           type="submit"
-          className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+          className="btn btn-primary w-full py-3"
         >
           Request Booking
         </button>

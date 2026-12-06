@@ -31,46 +31,59 @@ export default function BookDetail() {
     dispatch({ type: 'ADD_BOOK', payload: book });
   };
 
-  if (loading) return <p className="p-6 text-center">Loading book details...</p>;
-  if (error) return <p className="p-6 text-center text-red-500">{error}</p>;
-  if (!book) return <p className="p-6 text-center">Book not found.</p>;
+  if (loading) return <p className="p-10 text-center text-slate-500">Loading book details...</p>;
+  if (error) return <div role="alert" className="alert alert-error mx-auto mt-10 max-w-xl text-center">{error}</div>;
+  if (!book) return <p className="p-10 text-center text-slate-500">Book not found.</p>;
 
   return (
-    <div className="p-6 max-w-3xl mx-auto">
-      <Link to="/" className="text-blue-600 hover:underline mb-4 inline-block">
+    <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      <Link to="/" className="link mb-6 inline-block text-sm">
         &larr; Back to Catalog
       </Link>
-      
-      <h1 className="text-4xl font-bold text-gray-900 mb-2">{book.title}</h1>
-      <p className="text-xl text-gray-600 mb-6">by {book.author}</p>
-      
-      <div className="bg-gray-50 p-6 rounded-lg border border-gray-200 space-y-3 mb-6">
-        <p><strong>ISBN:</strong> {book.isbn}</p>
-        <p><strong>Genre:</strong> {book.genre?.name || 'Unknown'}</p>
-        <p><strong>Total Copies:</strong> {book.totalCopies}</p>
-        <p><strong>Available Copies:</strong> <span className="text-green-600 font-semibold">{book.availableCopies}</span></p>
-      </div>
 
-      <div className="flex gap-4">
-        <button
-          onClick={handleAddToReadingList}
-          disabled={isInReadingList}
-          className={`flex-1 py-3 px-6 rounded-lg font-medium transition-colors ${
-            isInReadingList
-              ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-              : 'bg-blue-600 text-white hover:bg-blue-700'
-          }`}
-        >
-          {isInReadingList ? '✓ Already in Reading List' : 'Add to Reading List'}
-        </button>
+      <article className="card border-l-4 border-l-brand-700 p-6 sm:p-8">
+        <h1 className="text-3xl md:text-4xl">{book.title}</h1>
+        <p className="mt-2 text-lg text-slate-600">by {book.author}</p>
 
-        <Link
-          to="/space-booking"
-          className="flex-1 py-3 px-6 rounded-lg font-medium text-center bg-green-600 text-white hover:bg-green-700 transition-colors"
-        >
-          Book Study Space
-        </Link>
-      </div>
+        <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+          <div className="flex justify-between gap-4 py-3">
+            <dt className="text-slate-500">ISBN</dt>
+            <dd className="font-medium text-slate-900">{book.isbn}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-3">
+            <dt className="text-slate-500">Genre</dt>
+            <dd className="font-medium text-slate-900">{book.genre?.name || 'Unknown'}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-3">
+            <dt className="text-slate-500">Total copies</dt>
+            <dd className="font-medium text-slate-900">{book.totalCopies}</dd>
+          </div>
+          <div className="flex justify-between gap-4 py-3">
+            <dt className="text-slate-500">Available copies</dt>
+            <dd className={`font-semibold ${book.availableCopies > 0 ? 'text-emerald-700' : 'text-red-700'}`}>
+              {book.availableCopies}
+            </dd>
+          </div>
+        </dl>
+
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+          <button
+            onClick={handleAddToReadingList}
+            disabled={isInReadingList}
+            className={`btn flex-1 py-3 ${
+              isInReadingList
+                ? 'border-slate-200 bg-slate-100 text-slate-600 disabled:opacity-100'
+                : 'btn-primary'
+            }`}
+          >
+            {isInReadingList ? '✓ Already in Reading List' : 'Add to Reading List'}
+          </button>
+
+          <Link to="/space-booking" className="btn btn-secondary flex-1 py-3">
+            Book Study Space
+          </Link>
+        </div>
+      </article>
     </div>
   );
 }
