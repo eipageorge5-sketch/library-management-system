@@ -14,6 +14,10 @@ export default function Navbar() {
   const token = localStorage.getItem('token');
   const user = JSON.parse(localStorage.getItem('user') || 'null');
 
+  // ✅ Detect librarian/admin role defensively
+  const userRole = (user?.role || '').toUpperCase();
+  const isAdmin = userRole === 'LIBRARIAN' || userRole === 'ADMIN';
+
   const handleLogout = () => {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -61,10 +65,22 @@ export default function Navbar() {
               Book Space
             </NavLink>
 
+            {/* ✅ Admin link appears ONLY for librarians */}
+            {token && isAdmin && (
+              <NavLink to="/admin" className={navLinkClass}>
+                Admin
+              </NavLink>
+            )}
+
             {token ? (
               <div className="flex items-center gap-4 sm:border-l sm:border-brand-700 sm:pl-6">
                 <span className="text-sm text-brand-200">
                   {user?.name || user?.email}
+                  {isAdmin && (
+                    <span className="ml-2 inline-flex items-center rounded-full bg-brass-400 px-2 py-0.5 text-xs font-semibold text-brand-900">
+                      LIBRARIAN
+                    </span>
+                  )}
                 </span>
                 <button
                   onClick={handleLogout}
