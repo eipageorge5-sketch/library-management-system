@@ -11,6 +11,12 @@ export default function BookDetail() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
+  // Note: If you have an AuthContext, import it here and use it to get the current user!
+  // For now, we pass null, which will safely show the "Please log in" message in the reviews component.
+    // Get the logged-in user from localStorage (saved during login)
+  const storedUser = localStorage.getItem('user');
+  const currentUser = storedUser ? JSON.parse(storedUser) : null;
+
   useEffect(() => {
     const fetchBook = async () => {
       try {
@@ -41,18 +47,28 @@ export default function BookDetail() {
         &larr; Back to Catalog
       </Link>
 
+      {/* Main Book Card */}
       <article className="card border-l-4 border-l-brand-700 p-6 sm:p-8">
-        <h1 className="text-3xl md:text-4xl">{book.title}</h1>
-        <p className="mt-2 text-lg text-slate-600">by {book.author}</p>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <h1 className="text-3xl font-serif font-semibold tracking-tight text-slate-900 md:text-4xl">
+              {book.title}
+            </h1>
+            <p className="mt-2 text-lg text-slate-600">by {book.author}</p>
+          </div>
+          
+          {/* Brass Accent Pill for Genre */}
+          {book.genre?.name && (
+            <span className="pill bg-brass-50 text-brass-600 ring-brass-100 whitespace-nowrap">
+              {book.genre.name}
+            </span>
+          )}
+        </div>
 
-        <dl className="mt-6 divide-y divide-slate-200 border-y border-slate-200 text-sm">
+        <dl className="mt-8 divide-y divide-slate-200 border-y border-slate-200 text-sm">
           <div className="flex justify-between gap-4 py-3">
             <dt className="text-slate-500">ISBN</dt>
             <dd className="font-medium text-slate-900">{book.isbn}</dd>
-          </div>
-          <div className="flex justify-between gap-4 py-3">
-            <dt className="text-slate-500">Genre</dt>
-            <dd className="font-medium text-slate-900">{book.genre?.name || 'Unknown'}</dd>
           </div>
           <div className="flex justify-between gap-4 py-3">
             <dt className="text-slate-500">Total copies</dt>
@@ -61,12 +77,12 @@ export default function BookDetail() {
           <div className="flex justify-between gap-4 py-3">
             <dt className="text-slate-500">Available copies</dt>
             <dd className={`font-semibold ${book.availableCopies > 0 ? 'text-emerald-700' : 'text-red-700'}`}>
-              {book.availableCopies}
+              {book.availableCopies} {book.availableCopies === 1 ? 'copy' : 'copies'}
             </dd>
           </div>
         </dl>
 
-        <div className="mt-6 flex flex-col gap-3 sm:flex-row">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row">
           <button
             onClick={handleAddToReadingList}
             disabled={isInReadingList}
@@ -79,11 +95,16 @@ export default function BookDetail() {
             {isInReadingList ? '✓ Already in Reading List' : 'Add to Reading List'}
           </button>
 
-          <Link to="/space-booking" className="btn btn-secondary flex-1 py-3">
+          <Link to="/space-booking" className="btn btn-secondary flex-1 py-3 text-center">
             Book Study Space
           </Link>
         </div>
       </article>
+
+      {/* 🌟 ADVANCED FEATURE: Book Reviews Section 🌟 */}
+      <div className="mt-8">
+        <BookReviews bookId={book.id} user={currentUser} />
+      </div>
     </div>
   );
 }
