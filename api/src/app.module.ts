@@ -6,8 +6,9 @@ import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
 import { BooksModule } from './books/books.module';
 import { GenresModule } from './genres/genres.module';
-import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module'; // ← ADD THIS
-import { BookingsModule } from './bookings/bookings.module'; // ← ADD THIS
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
+import { BookingsModule } from './bookings/bookings.module';
+import { ReviewsModule } from './reviews/reviews.module';
 
 @Module({
   imports: [
@@ -16,8 +17,9 @@ import { BookingsModule } from './bookings/bookings.module'; // ← ADD THIS
     UsersModule,
     BooksModule,
     GenresModule,
-    BorrowRequestsModule, // ← ADD THIS
-    BookingsModule, // ← ADD THIS
+    BorrowRequestsModule,
+    BookingsModule,
+    ReviewsModule, // <-- ADD THIS LINE
   ],
   controllers: [AppController],
   providers: [AppService],
