@@ -9,11 +9,21 @@ export default function BookReviews({ bookId, user }) {
   const [comment, setComment] = useState('');
   const [loading, setLoading] = useState(false);
 
-  useEffect(() => {
+    useEffect(() => {
+    let active = true;
     fetch(API_URL + '/reviews/' + bookId)
-      .then((res) => res.json())
-      .then((data) => setReviews(data))
-      .catch((err) => console.error('Failed to fetch reviews:', err));
+      .then((res) => {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then((data) => {
+        if (active) setReviews(Array.isArray(data) ? data : []);
+      })
+      .catch((err) => {
+        console.error('Failed to fetch reviews:', err);
+        if (active) setReviews([]);
+      });
+    return () => { active = false; };
   }, [bookId]);
 
   const handleSubmit = async (e) => {
